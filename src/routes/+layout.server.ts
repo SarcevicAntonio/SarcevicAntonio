@@ -1,3 +1,3 @@
-export async function load({ locals }) {
+export function load({ locals }) {
 	return { theme: locals.theme }
 }

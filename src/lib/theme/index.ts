@@ -1,4 +1,3 @@
-// credit to: https://github.com/ghostdevv/svelte-kit-theme-switcher-demo
 const themes = ['light', 'dark', undefined] as const
 
 export type Theme = (typeof themes)[number]

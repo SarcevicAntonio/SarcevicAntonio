@@ -24,7 +24,7 @@ function get_sitemap(content: BlogMetadata[]): string {
 			.map(
 				(post) => `
         <url>
-            <loc>https://www.linkplay.space/${post.href}</loc>
+            <loc>https://www.linkplay.space${post.href}</loc>
             <lastmod>${new Date(post.updated || post.published).toISOString()}</lastmod>
             <priority>0.5</priority>
         </url>`

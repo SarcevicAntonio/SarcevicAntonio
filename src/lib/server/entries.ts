@@ -37,7 +37,7 @@ export function get_blog_posts(rendered = false): BlogMetadata[] {
 		string,
 		(typeof blog_post_modules)[string],
 	]): BlogMetadata => {
-		const href = path.split('/').at(-2)!
+		const href = `/${path.split('/').at(-2)!}`
 		try {
 			return v.parse(BlogMetadata, {
 				href,

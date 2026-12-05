@@ -1,34 +1,19 @@
-import { get_blog_posts, type BlogMetadata } from '#lib/server/entries.js'
-import type { RequestHandler } from './$types'
+import { get_blog_posts } from '#lib/server/entries.js'
+import { SitemapStream, streamToPromise } from 'sitemap'
 
 export const prerender = true
 
-export const GET: RequestHandler = () => {
-	const content = get_blog_posts(true)
+const pages = ['/', '/txt']
 
-	return new Response(get_sitemap(content), {
-		headers: {
-			'content-type': 'application/xml; charset=utf-8',
-		},
+export const GET = async ({ url }) => {
+	const posts = get_blog_posts()
+	const stream = new SitemapStream({ hostname: url.origin })
+	for (const page of pages) stream.write({ url: page })
+	for (const { href, published, updated } of posts) {
+		stream.write({ url: href, lastmod: new Date(updated || published).toISOString() })
+	}
+	stream.end()
+	return new Response((await streamToPromise(stream)).toString(), {
+		headers: { 'content-type': 'application/xml; charset=utf-8' },
 	})
-}
-
-// credit to: https://github.com/importantimport/urara
-function get_sitemap(content: BlogMetadata[]): string {
-	return /*XML*/ `<?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-      <loc>https://www.linkplay.space/</loc>
-    </url>
-    ${content
-			.map(
-				(post) => `
-        <url>
-            <loc>https://www.linkplay.space${post.href}</loc>
-            <lastmod>${new Date(post.updated || post.published).toISOString()}</lastmod>
-            <priority>0.5</priority>
-        </url>`
-			)
-			.join('')}
-</urlset>`
 }

@@ -10,9 +10,10 @@
 	const is_dark = new MediaQuery('prefers-color-scheme: dark')
 </script>
 
+<!-- svelte-ignore state_referenced_locally -->
 {#snippet theme_link(theme: 'os-preference' | 'light' | 'dark')}
-	{let Icon = { 'os-preference': Reset, dark: Dark, light: Light }[theme]}
-	{let href = '/set-theme/' + theme}
+	{const Icon = { 'os-preference': Reset, dark: Dark, light: Light }[theme]}
+	{const href = '/set-theme/' + theme}
 
 	<a
 		class="theme-link"

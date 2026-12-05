@@ -33,8 +33,8 @@ CouchDB is for the most part pretty easy to work with, except when it comes to u
 
 <ul>
   <li>
-  <a class="pill" href="https://github.com/SarcevicAntonio/Booking-App">
-  Project Repo on GitHub
+  <a class="pill" href="https://codeberg.org/linkplay-space/Booking-App">
+  Project Repo on Codeberg
   </a>
   </li>
   <li>

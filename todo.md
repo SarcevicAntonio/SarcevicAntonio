@@ -11,7 +11,9 @@
 - [ ] recent coding actions (github api)
   - https://docs.github.com/en/rest/activity/events?apiVersion=2022-11-28#list-public-events-for-a-user
   - https://docs.github.com/en/webhooks-and-events/events/github-event-types
+  - also want codeberg + tangled
 - [ ] analytics (minimal hand crafted micro analytics)
+  - i mostly want to know how many views which posts have etc
 - [ ] craft logo and text synced color highlight
 - [ ] image optimization
   - [ ] Serve images in next-gen formats

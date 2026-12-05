@@ -516,7 +516,7 @@ of JavaScript. In contrast, only the following steps are needed to implement `my
 
 The native implementation of the my-counter component in Svelte requires 36 lines and 631
 characters. Only about 43% of the characters are needed. This makes the code more readable
-and easier to maintain. The source code of the JavaScript and Svelte implementation of `my-counter` can be found at the end of this article and on the GitHub repository [SarcevicAntonio/si-web-components/tree/seminar-informatik](https://github.com/SarcevicAntonio/si-web-components/tree/seminar-informatik).
+and easier to maintain. The source code of the JavaScript and Svelte implementation of `my-counter` can be found at the end of this article ~~and on the GitHub repository [SarcevicAntonio/si-web-components/tree/seminar-informatik](https://github.com/SarcevicAntonio/si-web-components/tree/seminar-informatik)~~.
 
 ### 2.7 Browser support
 

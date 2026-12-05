@@ -3,6 +3,8 @@
 	import { page } from '$app/state'
 	import MaterialSymbolsArrowBackRounded from '~icons/material-symbols/arrow-back-rounded'
 	import Logo from './Logo.svelte'
+
+	let { error } = $props()
 </script>
 
 <div class="error">
@@ -11,18 +13,18 @@
 
 		{#if page.status === 404}
 			<p>
-				Looks like `{page.url.pathname}` was not found...
-				<br />
+				{#if error.message}
+					{error.message}
+				{:else}
+					Looks like `{page.url.pathname}` was not found...
+				{/if}
 			</p>
 			<p>Sorry about that 🫤</p>
 			<p>
 				Maybe you can find what you were looking for under
-				<a
-					href={resolve('/[content=type_filter]/[[tag]]', { content: 'txt' })}
-					class="arrow-link"
-				>
-					<MaterialSymbolsArrowBackRounded aria-hidden="true" />/txt</a
-				>.
+				<a href={resolve('/[content=type_filter]/[[tag]]', { content: 'txt' })} class="arrow-link">
+					<MaterialSymbolsArrowBackRounded aria-hidden="true" />/txt
+				</a>.
 			</p>
 		{:else}
 			<p>{page.error?.message}</p>

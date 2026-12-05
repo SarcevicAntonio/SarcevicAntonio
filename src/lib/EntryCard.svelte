@@ -2,35 +2,24 @@
 	import { date_string } from '#lib/date_helpers.js'
 	import MaterialSymbolsDocs from '~icons/material-symbols/docs'
 	import MaterialSymbolsLink from '~icons/material-symbols/link'
-	import MaterialSymbolsOpenInNewRounded from '~icons/material-symbols/open-in-new-rounded'
-	import YouTube from '~icons/simple-icons/youtube'
 
 	let { entry, h_level = 2, show_tags = false } = $props()
 </script>
 
-<a href={entry.href} class={['content-box', entry.type === 'blog_post' && 'blog-post']}>
-	<p class="meta">
-		{#if entry.type === 'blog_post'}
-			<span class="screen-reader-only"> Blog Post </span>
-			<MaterialSymbolsDocs aria-hidden="true" />
-			<span>linkplay.space</span>
-		{:else if entry.type === 'appearance'}
-			{#if entry.href.includes('youtube')}
-				<span class="screen-reader-only"> YouTube Link </span>
-				<YouTube aria-hidden="true" />
-			{:else}
-				<span class="screen-reader-only"> External Link </span>
-				<MaterialSymbolsLink aria-hidden="true" alignment-baseline="auto" />
+<!-- todo: fixup link names by refactoring card as click forward -->
+<a href={entry.href} class={['content-box', { 'blog-post': entry.type === 'blog_post' }]}>
+	<div class="meta">
+		<span>{date_string(entry.updated || entry.published)}</span>
+		<span>
+			{#if entry.type === 'blog_post'}
+				<span>linkplay.space</span>
+				<MaterialSymbolsDocs aria-label="Blog Post" />
+			{:else if entry.type === 'appearance'}
+				{new URL(entry.href).hostname.split('.').splice(-2, 2).join('.')}
+				<MaterialSymbolsLink aria-label="External Link" />
 			{/if}
-			<span>
-				{new URL(entry.href).hostname
-					.split('.')
-					.splice(-2, 2)
-					.join('.')}<MaterialSymbolsOpenInNewRounded font-size="0.5em" aria-hidden="true" />
-			</span>
-		{/if}
-		<span class="date">{date_string(entry.updated || entry.published)}</span>
-	</p>
+		</span>
+	</div>
 	<hr />
 	<svelte:element this={`h${h_level}`} class="heading">
 		{entry.title}
@@ -57,6 +46,50 @@
 </a>
 
 <style>
+	hr {
+		width: 100%;
+	}
+
+	a.content-box {
+		display: flex;
+		flex-direction: column;
+		border: 0.25rem solid var(--as-text-3);
+		padding: 1.5rem 2rem;
+		border-radius: 1rem;
+		color: inherit;
+		text-align: start;
+		font-size: var(--step-0);
+		text-decoration: none;
+
+		.heading {
+			text-decoration: underline;
+		}
+
+		&:hover,
+		&:focus {
+			& hr {
+				border-color: var(--as-text-3);
+			}
+		}
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		color: var(--as-text-2);
+		font-size: var(--step-0);
+		:global(svg) {
+			vertical-align: middle;
+		}
+	}
+
+	.heading {
+		font-size: var(--step-2);
+		margin-block: 0;
+	}
+
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
@@ -65,76 +98,27 @@
 		padding: 0;
 		gap: 2rem;
 		row-gap: 0.5rem;
-		font-size: var(--step--1);
-		color: var(--as-text-2);
-	}
-	.blog-post .tags {
-		color: var(--as-back-2);
-	}
-
-	.content-box {
-		display: flex;
-		flex-direction: column;
-		border: 0.25rem solid var(--as-text-3);
-		padding: 1.5rem 2rem;
-		border-radius: 1rem;
-		color: inherit;
-		text-decoration: none;
-		text-align: start;
-
-		&.blog-post {
-			border-color: var(--as-text-1);
-			background-color: var(--as-text-1);
-			color: var(--as-back-1);
-		}
-
-		&:hover,
-		&:focus {
-			> .heading {
-				text-decoration: underline;
-			}
-
-			& hr {
-				border-color: var(--as-text-3);
-			}
-			&.blog-post hr {
-				border-color: var(--as-back-1);
-			}
-		}
-	}
-	p {
-		margin-block: 0.75rem;
 		font-size: var(--step-0);
 		color: var(--as-text-2);
-		text-decoration: none;
 	}
 
-	.content-box.blog-post p {
-		color: var(--as-back-2);
-	}
-
-	hr {
-		width: 100%;
-	}
-	.blog-post hr {
-		border-color: var(--as-text-3);
-	}
-
-	.meta {
-		display: flex;
-		gap: 1rem;
-		align-items: center;
-		margin-block: 0;
-		.date {
-			margin-inline-start: auto;
+	a.content-box.blog-post {
+		border-color: var(--as-text-1);
+		background-color: var(--as-text-1);
+		color: var(--as-back-1);
+		.tags,
+		.meta {
+			color: var(--as-back-2);
+			color: var(--as-back-2);
 		}
-	}
-
-	.heading {
-		font-size: var(--step-2);
-		margin-block: 0;
-	}
-	a :global(svg) {
-		vertical-align: super;
+		hr {
+			border-color: var(--as-text-3);
+		}
+		&:hover,
+		&:focus {
+			& hr {
+				border-color: var(--as-back-2);
+			}
+		}
 	}
 </style>

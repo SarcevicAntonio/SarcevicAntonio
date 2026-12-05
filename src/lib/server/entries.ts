@@ -2,89 +2,53 @@ import { appearances } from '#lib/appearances.js'
 import { by_most_up_to_date } from '#lib/date_helpers.js'
 import { parseHTML } from 'linkedom'
 import type { Component } from 'svelte'
-import { render as svelteRender } from 'svelte/server'
+import { render } from 'svelte/server'
 import * as v from 'valibot'
 
-const BLOG_GROUP_NAME = '(blog)'
-const BLOG_FILE_NAME = '/+page.svx'
-
 const BlogMetadata = v.object({
+	href: v.string(),
 	type: v.optional(v.string(), 'blog_post'),
 	title: v.string(),
 	summary: v.string(),
 	published: v.string(),
 	updated: v.optional(v.string()),
-	href: v.string(),
 	tags: v.optional(v.array(v.string())),
 	html: v.optional(v.string()),
 	lang: v.optional(v.string(), 'EN'),
 })
-
 export type BlogMetadata = v.InferOutput<typeof BlogMetadata>
 
-export async function get_blog_posts(render = false) {
-	const blog_posts: BlogMetadata[] = []
-	const modules = import.meta.glob(`/src/routes/**/+page.svx`)
+const blog_post_modules = import.meta.glob<{
+	metadata: Omit<BlogMetadata, 'href' | 'type'>
+	default: Component
+}>(`/src/routes/\(blog\)/*/+page.svx`, { eager: true })
 
-	for (const path in modules) {
-		// need work around just importing from (blog) folder because of (parens)...
-		// https://github.com/vitejs/vite/issues/11824
-		const group_name_index = path.indexOf(BLOG_GROUP_NAME)
-		const is_from_blog = group_name_index >= 0
-		if (!is_from_blog) {
-			continue
-		}
-
-		const { metadata, default: mdsvx_module } = (await modules[path]()) as {
-			metadata: BlogMetadata
-			default: Component
-		}
-
-		const href = path
-			.slice(group_name_index + BLOG_GROUP_NAME.length)
-			.slice(0, -1 * BLOG_FILE_NAME.length)
-
-		if (!render) {
-			blog_posts.push({ ...metadata, href })
-		} else {
-			const rendered_html = svelteRender(mdsvx_module).body
-			const linkedom = parseHTML(rendered_html)
-			const [article] = linkedom.document.getElementsByTagName('article')
-			article.getElementsByTagName('aside')[0].remove()
-			article.getElementsByTagName('h1')[0].remove()
-			const html = article.innerHTML.replaceAll('\n', '').replaceAll('	', '')
-			blog_posts.push({ ...metadata, href, html })
-		}
-	}
-
-	blog_posts.sort(by_most_up_to_date)
-
-	for (const post of blog_posts) {
-		try {
-			v.parse(BlogMetadata, post)
-		} catch (e) {
-			console.error(
-				`ERROR: Blog Metadata Parse Error!\nLooks like the metadata for post "${post.title}" is malformed.`
-			)
-			throw e
-		}
-	}
-
-	blog_posts.map((b) => (b.type = 'blog_post'))
-	return blog_posts
+function render_blog_post(component: Component) {
+	const raw_html = render(component).body
+	const { document } = parseHTML(raw_html)
+	const [article] = document.getElementsByTagName('article')
+	article.getElementsByTagName('aside')[0].remove()
+	article.getElementsByTagName('h1')[0].remove()
+	return article.innerHTML
 }
 
-export async function get_all_tags(posts: (BlogMetadata | Appearance)[]) {
-	const all_tags: Record<string, number> = {}
-	posts.forEach(({ tags }) =>
-		tags?.forEach((tag) => {
-			all_tags[tag] = all_tags[tag] + 1 || 1
-		})
-	)
-
-	return Object.entries(all_tags)
-		.sort(([_tag_a, a], [_tag_b, b]) => b - a)
-		.map(([tag]) => tag)
+export function get_blog_posts(rendered = false): BlogMetadata[] {
+	const map_blog_post = ([path, { metadata, default: component }]: [
+		string,
+		(typeof blog_post_modules)[string],
+	]): BlogMetadata => {
+		const href = path.split('/').at(-2)!
+		try {
+			return v.parse(BlogMetadata, {
+				href,
+				...metadata,
+				...(rendered ? { html: render_blog_post(component) } : {}),
+			})
+		} catch (e) {
+			throw new Error(`Blog parse error at /${href}`, { cause: e })
+		}
+	}
+	return Object.entries(blog_post_modules).map(map_blog_post).sort(by_most_up_to_date)
 }
 
 const domain_pattern = /^(?:https?:\/\/)?(?:[^@/\n]+@)?(?:www\.)?([^:/\n]+)/
@@ -105,27 +69,23 @@ export type AppearanceSource = v.InferInput<typeof Appearance>
 export type Appearance = v.InferOutput<typeof Appearance>
 
 export function get_all_appearances(): Appearance[] {
-	for (const appearance of appearances as Appearance[]) {
-		appearance.domain = (domain_pattern.exec(appearance.href) || [])[1]
-	}
-
-	appearances.sort(by_most_up_to_date)
-
-	for (const post of appearances as Appearance[]) {
+	const map_appearances = (appearance: (typeof appearances)[number]): Appearance => {
 		try {
-			v.parse(Appearance, post)
+			return v.parse(Appearance, {
+				domain: (domain_pattern.exec(appearance.href) || [])[1],
+				...appearance,
+			})
 		} catch (e) {
-			console.error(
-				`ERROR: Appearance Parse Error!\nLooks like the metadata for appearance "${post.href}" is malformed.`
-			)
-			throw e
+			throw new Error(`Appearance parse error at /${appearance.href}`, { cause: e })
 		}
 	}
+	return Object.values(appearances).map(map_appearances).sort(by_most_up_to_date)
+}
 
-	appearances.map((a) => {
-		a.type = 'appearance'
-		return a
-	})
-
-	return appearances as Appearance[]
+export function get_all_tags(posts: (BlogMetadata | Appearance)[]): string[] {
+	const counts = new Map<string, number>()
+	for (const { tags = [] } of posts) {
+		for (const tag of tags) counts.set(tag, (counts.get(tag) || 0) + 1)
+	}
+	return [...counts].sort(([, a], [, b]) => b - a).map(([tag]) => tag)
 }

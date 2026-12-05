@@ -37,7 +37,7 @@
 	{#if tag_filter}
 		<p>showing text with tag #{tag_filter}</p>
 	{:else}
-		{@const available_tags = [...data.all_tags].filter(
+		{@const available_tags = data.all_tags.filter(
 			(tag) => data.content.filter((e) => e.tags?.includes(tag)).length
 		)}
 		<p>filter by tag:</p>

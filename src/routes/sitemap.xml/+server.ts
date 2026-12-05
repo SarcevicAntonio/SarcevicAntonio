@@ -3,8 +3,8 @@ import type { RequestHandler } from './$types'
 
 export const prerender = true
 
-export const GET: RequestHandler = async ({ url }) => {
-	const content = await get_blog_posts(true)
+export const GET: RequestHandler = () => {
+	const content = get_blog_posts(true)
 
 	return new Response(get_sitemap(content), {
 		headers: {

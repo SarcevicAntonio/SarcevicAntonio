@@ -3,11 +3,11 @@ import { Feed } from 'feed'
 
 export const prerender = true
 
-export async function GET({ url }) {
+export function GET({ url }) {
 	const origin = url.origin
 	const get_url = (path: string) => new URL(path, origin).toString()
-	const posts = await get_blog_posts(true)
-	const tags = await get_all_tags(posts)
+	const posts = get_blog_posts(true)
+	const tags = get_all_tags(posts)
 
 	const feed = new Feed({
 		id: origin,

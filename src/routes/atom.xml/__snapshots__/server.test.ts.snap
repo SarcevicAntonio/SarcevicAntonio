@@ -5,7 +5,7 @@ exports[`atom > snapshot 1`] = `
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://www.linkplay.space</id>
     <title>linkplay.space</title>
-    <updated>2026-12-05T10:42:15.365Z</updated>
+    
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>toni / link</name>

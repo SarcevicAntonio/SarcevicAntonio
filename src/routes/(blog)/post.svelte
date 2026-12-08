@@ -2,7 +2,7 @@
 	import { date_string } from '#lib/date_helpers.js'
 	import '@fontsource/atkinson-hyperlegible/400.css'
 	import '@fontsource/atkinson-hyperlegible/700.css'
-	import MaterialSymbolsArrowBackRounded from '~icons/material-symbols/arrow-back-rounded'
+	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 	import Logo from '../Logo.svelte'
 	import './twinkleplop.css'
 
@@ -48,11 +48,11 @@
 
 <section class="links">
 	<a href="/txt" class="arrow-link">
-		<MaterialSymbolsArrowBackRounded aria-hidden="true" />/txt
+		<BackArrow aria-hidden="true" />/txt
 	</a>
 
 	<a href="/" class="arrow-link" aria-label="homepage">
-		<MaterialSymbolsArrowBackRounded aria-hidden="true" /><Logo />
+		<BackArrow aria-hidden="true" /><Logo />
 	</a>
 </section>
 

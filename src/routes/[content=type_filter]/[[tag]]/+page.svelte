@@ -1,7 +1,7 @@
 <script>
 	import EntryCard from '#lib/EntryCard.svelte'
 	import { page } from '$app/state'
-	import MaterialSymbolsArrowBackRounded from '~icons/material-symbols/arrow-back-rounded'
+	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 	import Logo from '../../Logo.svelte'
 
 	let { data } = $props()
@@ -55,7 +55,7 @@
 	{#if type_filter || tag_filter}
 		<hr />
 		<a href="/txt" class="arrow-link">
-			<MaterialSymbolsArrowBackRounded />
+			<BackArrow />
 			remove filters
 		</a>
 	{/if}
@@ -72,7 +72,7 @@
 </section>
 
 <a href="/" class="arrow-link" aria-label="homepage">
-	<MaterialSymbolsArrowBackRounded aria-hidden="true" /><Logo />
+	<BackArrow aria-hidden="true" /><Logo />
 </a>
 
 <style>

@@ -1,7 +1,7 @@
 <script>
 	import { resolve } from '$app/paths'
 	import { page } from '$app/state'
-	import MaterialSymbolsArrowBackRounded from '~icons/material-symbols/arrow-back-rounded'
+	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 	import Logo from './Logo.svelte'
 
 	let { error } = $props()
@@ -23,7 +23,7 @@
 			<p>
 				Maybe you can find what you were looking for under
 				<a href={resolve('/[content=type_filter]/[[tag]]', { content: 'txt' })} class="arrow-link">
-					<MaterialSymbolsArrowBackRounded aria-hidden="true" />/txt
+					<BackArrow aria-hidden="true" />/txt
 				</a>.
 			</p>
 		{:else}
@@ -31,7 +31,7 @@
 		{/if}
 
 		<a href="/" class="arrow-link" aria-label="homepage">
-			<MaterialSymbolsArrowBackRounded aria-hidden="true" /><Logo />
+			<BackArrow aria-hidden="true" /><Logo />
 		</a>
 	</section>
 </div>

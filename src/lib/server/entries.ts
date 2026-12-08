@@ -45,7 +45,7 @@ export function get_blog_posts(rendered = false): BlogMetadata[] {
 				...(rendered ? { html: render_blog_post(component) } : {}),
 			})
 		} catch (e) {
-			throw new Error(`Blog parse error at /${href}`, { cause: e })
+			throw new Error(`Blog parse error at ${href}`, { cause: e })
 		}
 	}
 	return Object.entries(blog_post_modules).map(map_blog_post).sort(by_most_up_to_date)

@@ -1,17 +1,19 @@
-import { defineConfig } from 'vitest/config'
-import { playwright } from '@vitest/browser-playwright'
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
 import { anchors } from '@mdsvex/plugin-anchors'
 import { code_blocks } from '@mdsvex/plugin-code-blocks'
 import { toc } from '@mdsvex/plugin-toc'
 import adapter from '@sveltejs/adapter-netlify'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
+import { playwright } from '@vitest/browser-playwright'
 import { mdsvex } from 'mdsvex'
 import path from 'path'
 import Icons from 'unplugin-icons/vite'
 import { fileURLToPath } from 'url'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+	devtools: { apply: 'serve' },
 	plugins: [
 		mdsvex({
 			extensions: ['.svx'],
@@ -26,6 +28,7 @@ export default defineConfig({
 				code_blocks(),
 			],
 		}),
+		svelteDevtools(),
 		sveltekit({
 			paths: { origin: 'https://www.linkplay.space' },
 			preprocess: [vitePreprocess()],

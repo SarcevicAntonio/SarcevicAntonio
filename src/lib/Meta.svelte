@@ -64,7 +64,7 @@
 		{#if article.updated}
 			<meta property="article:modified_time" content={new Date(article.updated).toISOString()} />
 		{/if}
-		{#each article.tags ?? [] as tag}
+		{#each article.tags ?? [] as tag (tag)}
 			<meta property="article:tag" content={tag} />
 		{/each}
 	{/if}

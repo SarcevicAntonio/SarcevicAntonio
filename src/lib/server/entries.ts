@@ -21,7 +21,7 @@ export type BlogMetadata = v.InferOutput<typeof BlogMetadata>
 const blog_post_modules = import.meta.glob<{
 	metadata: Omit<BlogMetadata, 'href' | 'type'>
 	default: Component
-}>(`/src/routes/\(blog\)/*/+page.svx`, { eager: true })
+}>('/src/routes/\\(blog\\)/*/+page.svx', { eager: true })
 
 function render_blog_post(component: Component) {
 	const raw_html = render(component).body

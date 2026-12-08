@@ -2,7 +2,7 @@
 	import Meta from '#lib/Meta.svelte'
 	import TriggerWarning from '#lib/TriggerWarning.svelte'
 	import throttle from 'raf-throttle'
-	import { Spring, spring } from 'svelte/motion'
+	import { Spring } from 'svelte/motion'
 
 	let run = $state(false)
 	const turn = new Spring(0)

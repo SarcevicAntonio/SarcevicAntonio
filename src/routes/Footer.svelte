@@ -1,5 +1,4 @@
 <script module>
-	import { page } from '$app/state'
 	import { contact_links } from '#lib/contact_links.js'
 	import dependencies from '#lib/dependency-report.json'
 	import MaterialSymbolsAccountTreeRounded from '~icons/material-symbols/account-tree-rounded'

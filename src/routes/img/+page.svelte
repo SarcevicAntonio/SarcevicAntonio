@@ -1,7 +1,7 @@
 <script>
 	import { page } from '$app/state'
 	import MaterialSymbolsArrowForwardRounded from '~icons/material-symbols/arrow-forward-rounded'
-	import MaterialSymbolsArrowBackRounded from '~icons/material-symbols/arrow-back-rounded'
+	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 
 	const { data } = $props()
 </script>
@@ -15,13 +15,13 @@
 	<h1>IMAGES</h1>
 	{#if page.url.searchParams.get('cursor')}
 		<a href="/img" class="arrow-link">
-			<MaterialSymbolsArrowBackRounded aria-hidden="true" />start
+			<BackArrow aria-hidden="true" />start
 		</a>
 	{/if}
 	{#each data.imgs as img (img.id)}
-		<!-- TODO: detail page <a href="/img/{img.id}"> -->
-		<img src="https://slink.linkplay.space{img.url}" alt={img.attributes.description ?? ''} />
-		<!-- </a> -->
+		<a href="/img/{img.id}">
+			<img src="https://slink.linkplay.space{img.url}" alt={img.attributes.alt || ''} />
+		</a>
 	{/each}
 	{#if data.meta.nextCursor}
 		<a href="?cursor={data.meta.nextCursor}" class="arrow-link end">

@@ -3,12 +3,23 @@
 	import Logo from '../../Logo.svelte'
 
 	const { data } = $props()
-	console.log(data)
 </script>
+
+<svelte:head>
+	<title>image — linkplay.space</title>
+	{#if data.img.attributes.description}
+		<meta
+			name="description"
+			content={data.img.attributes.description || 'an image on the internet'}
+		/>
+	{/if}
+</svelte:head>
 
 <figure>
 	<img src="https://slink.linkplay.space{data.img.url}" alt={data.img.attributes.alt || ''} />
-	<figcaption>{data.img.attributes.description}</figcaption>
+	{#if data.img.attributes.description}
+		<figcaption>{data.img.attributes.description}</figcaption>
+	{/if}
 </figure>
 
 <section class="links">

@@ -35,4 +35,6 @@ class MyButton extends HTMLElement {
 	}
 }
 
-window.customElements.define('my-button', MyButton)
+if (!customElements.get('my-button')) {
+	window.customElements.define('my-button', MyButton)
+}

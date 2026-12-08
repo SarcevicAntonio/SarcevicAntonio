@@ -57,4 +57,6 @@ class MyCounter extends HTMLElement {
 		this.setAttribute('count', new_count)
 	}
 }
-window.customElements.define('my-counter', MyCounter)
+if (!customElements.get('my-counter')) {
+	window.customElements.define('my-counter', MyCounter)
+}

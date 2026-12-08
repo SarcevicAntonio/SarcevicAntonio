@@ -20,8 +20,8 @@ tags:
 
 <svelte:head>
 
-<script src="/attachments/button.js"></script>
-<script src="/attachments/counter.js"></script>
+<script type="module" src="/attachments/button.js"></script>
+<script type="module" src="/attachments/counter.js"></script>
 
 </svelte:head>
 

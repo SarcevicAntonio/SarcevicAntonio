@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Meta from '#lib/Meta.svelte'
 	import TriggerWarning from '#lib/TriggerWarning.svelte'
 	import throttle from 'raf-throttle'
 	import { Spring, spring } from 'svelte/motion'
@@ -9,6 +10,8 @@
 		turn.set(e.y / window.innerHeight - e.x / window.innerWidth)
 	)
 </script>
+
+<Meta title="in colour" />
 
 <svelte:body onmousemove={run ? handle_mouse_move : undefined} />
 

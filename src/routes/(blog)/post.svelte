@@ -1,18 +1,21 @@
 <script>
 	import { date_string } from '#lib/date_helpers.js'
+	import Meta from '#lib/Meta.svelte'
 	import '@fontsource/atkinson-hyperlegible/400.css'
 	import '@fontsource/atkinson-hyperlegible/700.css'
 	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 	import Logo from '../Logo.svelte'
 	import './twinkleplop.css'
 
-	let { title, tags, published, updated, summary, children } = $props()
+	let { title, tags, published, updated, summary, lang = 'EN', children } = $props()
 </script>
 
-<svelte:head>
-	<title>{title.trim()} — linkplay.space</title>
-	<meta name="description" content={summary.trim()} />
-</svelte:head>
+<Meta
+	title={title.trim()}
+	description={summary.trim()}
+	article={{ published, updated, tags }}
+	locale={lang === 'DE' ? 'de_DE' : 'en_US'}
+/>
 
 <!-- Remember if you edit markup here to change it in get_blog_posts html render cleanup -->
 <article>

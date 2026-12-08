@@ -1,15 +1,13 @@
 <script>
 	import { page } from '$app/state'
+	import Meta from '#lib/Meta.svelte'
 	import MaterialSymbolsArrowForwardRounded from '~icons/material-symbols/arrow-forward-rounded'
 	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 
 	const { data } = $props()
 </script>
 
-<svelte:head>
-	<title>images — linkplay.space</title>
-	<meta name="description" content="my images on the internet" />
-</svelte:head>
+<Meta title="images" description="my images on the internet" />
 
 <section>
 	<h1>IMAGES</h1>

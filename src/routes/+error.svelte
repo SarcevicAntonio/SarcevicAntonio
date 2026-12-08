@@ -1,4 +1,5 @@
 <script>
+	import Meta from '#lib/Meta.svelte'
 	import { resolve } from '$app/paths'
 	import { page } from '$app/state'
 	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
@@ -6,6 +7,8 @@
 
 	let { error } = $props()
 </script>
+
+<Meta title={page.status === 404 ? 'not found' : 'error'} />
 
 <div class="error">
 	<section>

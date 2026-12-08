@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/state'
+	import Meta from '#lib/Meta.svelte'
 	import Craft from './Craft.svelte'
 	import Entries from './Entries.svelte'
 	import Hero from './Hero.svelte'
@@ -9,10 +9,7 @@
 	const { data } = $props()
 </script>
 
-<svelte:head>
-	<title>linkplay.space — my website</title>
-	<meta name="description" content="my corner of the internet" />
-</svelte:head>
+<Meta title="my website" description="my corner of the internet" />
 
 <Hero />
 <section><Values /></section>

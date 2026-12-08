@@ -1,5 +1,6 @@
 <script>
 	import EntryCard from '#lib/EntryCard.svelte'
+	import Meta from '#lib/Meta.svelte'
 	import { page } from '$app/state'
 	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 	import Logo from '../../Logo.svelte'
@@ -11,15 +12,10 @@
 	let blog_posts_count = $derived(data.content.filter((e) => e.type == 'blog_post').length)
 </script>
 
-<svelte:head>
-	{#if tag_filter}
-		<title>#{tag_filter} text — linkplay.space</title>
-		<meta name="description" content="my #{tag_filter} text on the internet" />
-	{:else}
-		<title>text — linkplay.space</title>
-		<meta name="description" content="my text on the internet" />
-	{/if}
-</svelte:head>
+<Meta
+	title={tag_filter ? `#${tag_filter} text` : 'text'}
+	description={tag_filter ? `my #${tag_filter} text on the internet` : 'my text on the internet'}
+/>
 
 <h1>TEXT</h1>
 

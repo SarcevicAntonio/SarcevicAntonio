@@ -15,8 +15,17 @@
 		tags?: string[]
 	}
 
+	const page_url = $derived.by(() => {
+		try {
+			// this will throw when rendering article pages imperatively for atom.xml
+			return page.url
+		} catch {
+			return new URL('https://www.linkplay.space/')
+		}
+	})
+
 	const default_image: OgImage = {
-		url: `${page.url.origin}/og-img.png`,
+		url: `${page_url.origin}/og-img.png`,
 		alt: "cartoon avatar of Toni with the text “Heyo, I'm Toni!”",
 		width: 2400,
 		height: 1260,
@@ -49,7 +58,7 @@
 	<meta property="og:site_name" content="linkplay.space" />
 	<meta property="og:type" content={article ? 'article' : 'website'} />
 	<meta property="og:title" content={title} />
-	<meta property="og:url" content={page.url.origin + page.url.pathname} />
+	<meta property="og:url" content={page_url.origin + page_url.pathname} />
 
 	{#if image}
 		<meta property="og:image" content={image.url} />

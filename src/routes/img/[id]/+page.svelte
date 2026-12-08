@@ -1,18 +1,30 @@
-<script>
+<script lang="ts">
+	import { page } from '$app/state'
 	import BackArrow from '~icons/material-symbols/arrow-back-rounded'
 	import Logo from '../../Logo.svelte'
 
 	const { data } = $props()
+	const attributes = $derived(data.img.attributes)
+	const metadata = $derived(data.img.metadata)
 </script>
 
 <svelte:head>
 	<title>image — linkplay.space</title>
-	{#if data.img.attributes.description}
-		<meta
-			name="description"
-			content={data.img.attributes.description || 'an image on the internet'}
-		/>
+	{#if attributes.description}
+		<meta name="description" content={attributes.description} />
 	{/if}
+
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="image on linkplay.space" />
+	<meta property="og:url" content={page.url.toString()} />
+	{#if attributes.description}
+		<meta property="og:description" content={attributes.description} />
+	{/if}
+	<meta property="og:image" content="https://slink.linkplay.space{data.img.url}" />
+	<meta property="og:image:alt" content={attributes.alt} />
+	<meta property="og:image:width" content={metadata.width} />
+	<meta property="og:image:height" content={metadata.height} />
+	<meta property="og:image:type" content={metadata.mimeType} />
 </svelte:head>
 
 <figure>

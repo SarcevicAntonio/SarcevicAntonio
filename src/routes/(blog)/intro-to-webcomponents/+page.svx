@@ -375,7 +375,7 @@ here. And what if the same structure might be needed in another place?
 
 Using the [HTML Template specification](https://html.spec.whatwg.org/multipage/scripting.html#the-template-element), document fragments can be defined, cloned, and
 deployed. This specification is also part of the HTML standard maintained by WHATWG. In
-addition, HTML templates can be dy-namically populated with content using <slot/> elements.
+addition, HTML templates can be dynamically populated with content using `<slot/>` elements.
 
 So to better structure our component, instead of defining the structure inside the class, we create
 a template constant above the class and assign it to the `document.createElement('template')` value.

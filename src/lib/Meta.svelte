@@ -26,9 +26,9 @@
 
 	const default_image: OgImage = {
 		url: `${page_url.origin}/og-img.png`,
-		alt: "cartoon avatar of Toni with the text “Heyo, I'm Toni!”",
-		width: 2400,
-		height: 1260,
+		alt: "cartoon avatar of Toni with the text 'linkplay.space'",
+		width: 1200,
+		height: 630,
 		type: 'image/png',
 	}
 

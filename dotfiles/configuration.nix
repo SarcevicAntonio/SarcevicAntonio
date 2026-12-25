@@ -73,7 +73,7 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # jack.enable = true; # disabled because it introduces global impurity via `LD_LIBRARY_PATH`. Use the `pw-jack` wrapper from `pipewire.jack` where necessary instead.
   };
   security.rtkit.enable = true; # required for PipeWire to acquire realtime priority
   ## Video
@@ -94,9 +94,9 @@ in
   services.gvfs.enable = true;
   environment.gnome.excludePackages = with pkgs; [
     epiphany # replaced by vivaldi
-    gnome-music # replaced by nocturne + jellyfin
+    gnome-music # replaced by jellyfin
     # gnome-system-monitor # replaced by resources
-    # gnome-console # replaced by ghostty
+    gnome-console # replaced by ghostty
     gnome-connections
     simple-scan
     gnome-tour
@@ -150,11 +150,11 @@ in
     rclone
     pwvucontrol
     eartag
-    tuba
-    nocturne
     ghostty
     ivpn-ui
     qbittorrent
+    ente-auth
+    mangohud
     # cool apps installed via flatpack:
     # Flatseal
     # Laser

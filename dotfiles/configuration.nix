@@ -89,9 +89,17 @@ in
 
   # Desktop Environment
   ## Gnome
-  services.desktopManager.gnome.enable = true;
   services.displayManager.gdm.enable = true;
+  services.displayManager.gdm.autoSuspend = false;
+  programs.dconf.profiles.gdm.databases = [
+    {
+      settings."org/gnome/settings-daemon/plugins/power" = {
+        power-button-action = "interactive";
+      };
+    }
+  ];
   services.gvfs.enable = true;
+  services.desktopManager.gnome.enable = true;
   environment.gnome.excludePackages = with pkgs; [
     epiphany # replaced by vivaldi
     gnome-music # replaced by jellyfin
@@ -191,7 +199,6 @@ in
       "wheel"
     ];
   };
-  services.displayManager.gdm.autoSuspend = false;
 
   # Environment
   environment.sessionVariables.NIXOS_OZONE_WL = "1"; # force Ozone Wayland in Chromium/Electron
